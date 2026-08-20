@@ -1,7 +1,7 @@
 name: Build & Release APK
       on:
         push:
-          branches: [ "main" ]                                                                                                                                           
+          branches: [ "main" ]
         workflow_dispatch:
       jobs:
         build:
@@ -16,23 +16,18 @@ name: Build & Release APK
                 java-version: '17'
             - name: Setup Flutter
               uses: subosito/flutter-action@v2
-              with:                                                                                                                                                      
+              with:
                 channel: 'stable'
                 cache: true
-            # --- BAGIAN INI YANG KITA TAMBAHKAN ---
-            # Ganti "nama_folder_proyek_anda" dengan folder di mana pubspec.yaml berada
-            # Jika pubspec.yaml ada di root (paling depan), hapus bagian working-directory
             - name: Install dependencies
               run: flutter pub get
-              # working-directory: nama_folder_proyek_anda                                                                                                               
+              working-directory: references
             - name: Build APK
               run: flutter build apk --release
-              # working-directory: nama_folder_proyek_anda
-            # --------------------------------------
+              working-directory: references
             - name: Upload APK
-              uses: actions/upload-artifact@v4                                                                                                                           
-              with:    
+              uses: actions/upload-artifact@v4
+              with:
                 name: app-release
-                # Sesuaikan path jika proyek ada di dalam sub-folder                                                                                                     
-                path: build/app/outputs/flutter-apk/app-release.apk
+                path: references/build/app/outputs/flutter-apk/app-release.apk
                 retention-days: 7
